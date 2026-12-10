@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EEE7F2">
+<meta name="theme-color" content="#F7F3FC">
 <title>НейроКвест — Nutricia</title>
 <style>
   :root{
@@ -15,128 +15,240 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    -webkit-text-size-adjust:100%}
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
   .app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;
-    display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom));}
+    display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .app.wide-app{max-width:760px}
   .logo{height:46px;margin-bottom:12px;display:flex;align-items:center}
   .logo img{height:100%;width:auto}
-  .logo .ph{height:46px;padding:0 14px;border:1.5px dashed #9B7FB0;border-radius:8px;
-    display:flex;align-items:center;font-size:12px;color:#7A5F8E}
-  /* прогресс */
+  .logo .ph{height:46px;padding:0 14px;border:1.5px dashed #9B7FB0;border-radius:8px;display:flex;align-items:center;font-size:12px;color:#7A5F8E}
+  main{flex:1;display:flex;flex-direction:column}
+  h1{font-size:21px;margin:0 0 14px}
+  h2{font-size:18px;margin:0 0 10px}
+  p{font-size:16px;line-height:1.45;margin:0 0 14px}
+  .small{font-size:13px;color:var(--muted);line-height:1.35}
+  ol,ul{padding-left:22px;margin:0 0 14px;font-size:16px;line-height:1.45}
+  li{margin-bottom:6px}
+  .spacer{flex:1;min-height:16px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .badge{flex:none;background:var(--primary);color:#fff;border-radius:16px;padding:8px 14px;font-weight:700;font-size:15px;text-align:center;line-height:1.15;white-space:nowrap}
+  .badge.gold{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--gold-ink)}
+  .btn{display:block;width:100%;border:1.5px solid var(--line);border-radius:18px;padding:17px;font-size:19px;
+    background:#fff;color:var(--primary-d);font-family:inherit;cursor:pointer;margin-top:10px;font-weight:600;text-align:center;text-decoration:none}
+  .btn.primary{background:linear-gradient(135deg,var(--primary),#9B40A6);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(109,46,140,.28)}
+  .btn.ghost{font-size:15px;padding:12px}
+  .btn:disabled{opacity:.5}
+  .row{display:flex;gap:10px}
+  .msg{font-size:14px;margin:8px 2px;min-height:18px}
+  .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+  .input{width:100%;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:16px;font-size:17px;font-family:inherit;color:var(--ink);margin:4px 0}
+  .input:disabled{background:#F1ECF6}
+  textarea.input{min-height:110px;resize:vertical;line-height:1.4}
+  label.lbl{display:block;font-size:14px;font-weight:700;color:var(--primary-d);margin:14px 2px 6px}
+
+  /* прогресс баллов */
   .score{margin-bottom:16px}
   .score-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:6px}
   .score-top b{font-size:24px;color:var(--primary)}
   .bar{position:relative;height:10px;background:#fff;border-radius:6px}
-  .bar-fill{position:absolute;inset:0 auto 0 0;border-radius:6px;
-    background:linear-gradient(90deg,var(--primary),#B455B0);transition:width .5s}
+  .bar-fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,var(--primary),#B455B0);transition:width .5s}
   .mark{position:absolute;top:-4px;width:2px;height:18px;background:var(--primary-d)}
-  .mark-l{position:absolute;top:16px;display:flex;align-items:center;gap:4px;
-    font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
-  .mark-l.end{transform:translateX(-100%)}
+  .mark-l{position:absolute;top:16px;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
   .mark-l svg{width:17px;height:17px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .mark-l.silver svg{stroke:#8E95A8} .mark-l.silver.got{stroke:#5E6678;color:#5E6678}
-  .mark-l.gold svg{stroke:#D3A43A} .mark-l.gold.got{stroke:#B98A1E;color:#8A6400}
+  .mark-l.silver svg{stroke:#8E95A8} .mark-l.silver.got{color:#5E6678} .mark-l.silver.got svg{stroke:#5E6678}
+  .mark-l.gold svg{stroke:#D3A43A} .mark-l.gold.got{color:#8A6400} .mark-l.gold.got svg{stroke:#B98A1E}
   .marks{height:24px}
-  main{flex:1;display:flex;flex-direction:column}
-  h1{font-size:19px;margin:0 0 14px}
-  h2{font-size:17px;margin:0 0 10px}
-  p{font-size:16px;line-height:1.45;margin:0 0 14px}
-  .small{font-size:13px;color:var(--muted);line-height:1.35}
-  ol{padding-left:22px;margin:0 0 14px;font-size:16px;line-height:1.45}
-  ol li{margin-bottom:6px}
-  .spacer{flex:1;min-height:16px}
-  .badge{align-self:flex-end;order:-1;margin:0 0 4px 12px;background:var(--primary);color:#fff;border-radius:16px;
-    padding:8px 14px;font-weight:700;font-size:16px;text-align:center;line-height:1.15;white-space:nowrap}
-  .badge.gold{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--gold-ink)}
-  .btn{display:block;width:100%;border:1.5px solid var(--line);border-radius:18px;padding:17px;font-size:19px;
-    background:#fff;color:var(--primary-d);font-family:inherit;cursor:pointer;margin-top:10px;font-weight:600}
-  .btn.primary{background:linear-gradient(135deg,var(--primary),#9B40A6);border-color:transparent;
-    color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(109,46,140,.28)}
-  .btn:disabled{opacity:.5}
-  .row{display:flex;gap:10px}
-  .row .btn{margin-top:10px}
-  .input{width:100%;border:0;border-radius:18px;background:#fff;padding:22px 18px;font-size:17px;
-    font-family:inherit;color:var(--ink);margin:4px 0}
-  textarea.input{min-height:130px;resize:vertical;line-height:1.4}
-  .msg{font-size:14px;margin:8px 2px;min-height:18px}
-  .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
-  /* задания */
+
+  /* карточки заданий */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .card{background:var(--card);border:0;border-radius:20px;padding:14px;text-align:left;font-family:inherit;
-    color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:148px;position:relative}
-  .card .ico{width:40px;height:40px;border-radius:12px;background:var(--soft);
-    display:flex;align-items:center;justify-content:center}
-  .card .ico svg{width:24px;height:24px;stroke:var(--primary-d);fill:none;stroke-width:1.8;stroke-linecap:round}
-  .card .t{font-weight:700;font-size:15px;line-height:1.2}
-  .card .st{font-size:12px;color:var(--muted);margin-top:auto}
-  .pts{position:absolute;top:12px;right:12px;background:var(--primary);color:#fff;font-weight:700;
-    font-size:13px;border-radius:12px;padding:4px 9px}
+    color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:148px;position:relative;overflow:hidden}
+  .card .ico{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+  .card .ico svg{width:24px;height:24px;stroke:var(--primary-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card .t{font-weight:700;font-size:15px;line-height:1.2;padding-right:40px}
+  .card .st{font-size:12px;color:var(--muted);margin-top:auto;line-height:1.3}
+  .pts{position:absolute;top:12px;right:12px;background:var(--primary);color:#fff;font-weight:700;font-size:13px;border-radius:12px;padding:4px 9px;z-index:1}
   .card.done{opacity:.62}
   .card.done .pts{background:var(--ok)}
-  .card.gold{grid-column:1/-1;min-height:166px;
-    background:linear-gradient(135deg,var(--gold1),var(--gold2));box-shadow:0 6px 20px rgba(227,178,60,.5)}
+  .card.gold{grid-column:1/-1;min-height:166px;background:linear-gradient(135deg,var(--gold1),var(--gold2));box-shadow:0 6px 20px rgba(227,178,60,.5)}
   .card.gold .ico{background:rgba(255,255,255,.6)} .card.gold .ico svg{stroke:var(--gold-ink)}
   .card.gold .pts{background:var(--gold-ink);font-size:15px}
   .card.gold .st{color:#5A3A00;font-weight:600;font-size:13px}
+  .card.gold .t{font-size:17px}
   .card .tag{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold-ink)}
   .card.gold.live{animation:pulse 1.6s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(227,178,60,.5)}50%{box-shadow:0 6px 32px rgba(227,178,60,.95)}}
+  .card.gold::after,.tile.gold.shine::after,.prize::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:300% 100%;animation:shine 3.4s ease-in-out infinite}
+  @keyframes shine{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
   .card.closed{filter:grayscale(1);opacity:.55}
   .card.locked{filter:grayscale(.85);opacity:.5}
   .card.locked .pts{background:#9A93A6}
-  /* перелив на супер-задании */
-  .card.gold::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
-    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);
-    background-size:300% 100%;animation:shine 3.4s ease-in-out infinite}
-  .card.gold.locked::after,.card.gold.closed::after{display:none}
-  @keyframes shine{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
+  .card.gold.locked::after,.card.gold.closed::after,.card.gold.done::after{display:none}
+
   /* широкие плашки */
   .wide{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;
-    color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-top:12px;cursor:pointer}
-  .wide .pts{top:50%;transform:translateY(-50%)}
-  .wide.accent .pts{background:#fff;color:var(--primary-d)}
-  .wide.done-wide .pts{background:var(--ok)}
-  .wide b{padding-right:52px}
-  .wide .ic{width:42px;height:42px;border-radius:13px;flex:none;background:var(--soft);
-    display:flex;align-items:center;justify-content:center}
+    color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-top:12px;cursor:pointer;text-decoration:none}
+  .wide .ic{width:42px;height:42px;border-radius:13px;flex:none;background:var(--soft);display:flex;align-items:center;justify-content:center}
   .wide .ic svg{width:24px;height:24px;fill:none;stroke:var(--primary-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .wide b{font-size:15px;line-height:1.25;display:block}
-  .wide.accent{background:linear-gradient(135deg,var(--primary),#9B40A6);border-color:transparent;color:#fff;
-    box-shadow:0 6px 16px rgba(109,46,140,.28)}
-  .wide.accent .ic{background:rgba(255,255,255,.22)} .wide.accent .ic svg{stroke:#fff}
-  .wide.accent .small{color:rgba(255,255,255,.85)}
-  .wide.done-wide{opacity:.7}
+  .wide b{font-size:15px;line-height:1.25;display:block;padding-right:52px}
+  .wide .small{display:block}
+  .wide .pts{top:50%;transform:translateY(-50%)}
+  .wide.accent{background:linear-gradient(135deg,var(--primary),#9B40A6);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(109,46,140,.28)}
+  .wide.accent .ic{background:rgba(255,255,255,.22)} .wide.accent .ic svg{stroke:#fff} .wide.accent .small{color:rgba(255,255,255,.85)}
+  .wide.accent .pts{background:#fff;color:var(--primary-d)}
+  .wide.done-wide{opacity:.7} .wide.done-wide .pts{background:var(--ok)}
   .wide.locked{filter:grayscale(.85);opacity:.55}
+
+  /* плашки призов на первом экране */
+  .tile{position:relative;display:flex;align-items:center;gap:14px;border-radius:20px;padding:16px;margin-bottom:12px;overflow:hidden}
+  .tile .ic{width:48px;height:48px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55)}
+  .tile .ic svg{width:28px;height:28px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tile .n{font-size:12px;font-weight:800;letter-spacing:.06em;opacity:.85}
+  .tile .v{font-size:17px;font-weight:700;line-height:1.2}
+  .tile .d{font-size:13px;line-height:1.3;margin-top:3px}
+  .tile.silver{background:linear-gradient(135deg,var(--silver1),var(--silver2));color:var(--silver-ink);box-shadow:0 4px 14px rgba(120,130,160,.25)}
+  .tile.silver .ic svg{stroke:var(--silver-ink)}
+  .tile.gold{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--gold-ink);box-shadow:0 6px 18px rgba(226,180,67,.45)}
+  .tile.gold .ic svg{stroke:var(--gold-ink)}
+  .tile.gray{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .tile.gray .ic{background:var(--soft)} .tile.gray .ic svg{stroke:var(--primary-d)}
+
+  /* билетик */
+  .prize{display:flex;align-items:stretch;border-radius:20px;overflow:hidden;margin:14px 0 0;color:var(--gold-ink);
+    background:linear-gradient(135deg,var(--gold1),var(--gold2));box-shadow:0 6px 18px rgba(226,180,67,.45);position:relative}
+  .prize.silver{background:linear-gradient(135deg,var(--silver1),var(--silver2));color:var(--silver-ink);box-shadow:0 4px 14px rgba(120,130,160,.3)}
+  .prize.silver::after{opacity:.6}
+  .prize.issued{filter:saturate(.55);box-shadow:none} .prize.issued::after{display:none}
+  .prize-main{flex:1;padding:16px 16px 14px}
+  .prize .n{font-size:12px;font-weight:800;letter-spacing:.06em;opacity:.85}
+  .prize .v{font-size:19px;font-weight:800;line-height:1.2;margin-top:2px}
+  .prize .d{font-size:13px;line-height:1.3;margin-top:4px}
+  .code{font-size:30px;font-weight:800;letter-spacing:.12em;margin-top:4px}
+  .prize-side{flex:none;width:92px;border:0;border-left:2px dashed rgba(107,70,0,.35);background:rgba(255,255,255,.35);
+    color:inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:8px 6px;cursor:pointer;text-align:center;position:relative;z-index:1}
+  .prize.silver .prize-side{border-left-color:rgba(59,66,82,.3)}
+  .prize-side::before,.prize-side::after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+  .prize-side::before{top:-9px} .prize-side::after{bottom:-9px}
+  .prize-side svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .prize-side span{font-size:13px;font-weight:800;line-height:1.15}
+  .prize-side small{font-size:10px;line-height:1.15;opacity:.8}
+  .prize-side:active{background:rgba(255,255,255,.6)}
+  .prize-side.done{cursor:default;background:rgba(255,255,255,.5)}
   .prizebox{background:#fff;border-radius:20px;padding:16px;margin-top:14px;display:flex;gap:12px;align-items:center}
-  .prizebox svg{width:34px;height:34px;flex:none;stroke:var(--primary);fill:none;stroke-width:1.8;stroke-linecap:round}
-  .prizebox.win{background:linear-gradient(135deg,var(--gold1),var(--gold2))}
-  .prizebox.win svg{stroke:var(--gold-ink)}
-  .pid{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+  .prizebox svg{width:34px;height:34px;flex:none;stroke:var(--primary);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .prizebox b{font-size:15px;line-height:1.3}
+
+  /* доклады */
+  .symp{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+  .chip{display:inline-block;background:var(--soft);color:var(--primary-d);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+  .chip.gold{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--gold-ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .talk{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--soft);font-size:15px;line-height:1.35}
+  .talk .num{flex:none;width:24px;height:24px;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .talk .spk{display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--primary-d)}
+  .talk .tm{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+
+  /* квиз */
+  .steps{display:flex;gap:6px;margin-bottom:16px}
+  .steps i{flex:1;height:8px;border-radius:5px;background:#fff}
+  .steps i.on{background:linear-gradient(90deg,var(--primary),#B455B0)}
   .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #fff;border-radius:18px;
     padding:16px;font-size:16px;font-family:inherit;color:inherit;cursor:pointer;margin-bottom:10px;line-height:1.35}
   .opt.sel{border-color:var(--primary)}
-  /* плашки призов */
-  .tile{display:flex;align-items:center;gap:14px;border-radius:20px;padding:16px;margin-bottom:12px}
-  .tile .ic{width:48px;height:48px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;
-    background:rgba(255,255,255,.55)}
-  .tile .ic svg{width:28px;height:28px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .tile .n{font-size:13px;font-weight:800;letter-spacing:.06em;opacity:.85}
-  .tile .v{font-size:17px;font-weight:700;line-height:1.2}
-  .tile.silver{background:linear-gradient(135deg,var(--silver1),var(--silver2));color:var(--silver-ink);
-    box-shadow:0 4px 14px rgba(120,130,160,.25)}
-  .tile.silver .ic svg{stroke:var(--silver-ink)}
-  .tile.gold{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--gold-ink);
-    box-shadow:0 6px 18px rgba(226,180,67,.45)}
-  .tile.gold .ic svg{stroke:var(--gold-ink)}
-  .toast{position:fixed;left:50%;top:24px;transform:translateX(-50%) scale(.9);background:var(--ok);color:#fff;
-    border-radius:18px;padding:16px 26px;font-weight:800;font-size:22px;opacity:0;
-    transition:opacity .35s, transform .35s cubic-bezier(.2,1.4,.4,1);
-    box-shadow:0 10px 26px rgba(46,139,87,.4);pointer-events:none;z-index:9;white-space:nowrap}
+  .opt{display:flex;gap:12px;align-items:flex-start}
+  .opt .let{flex:none;width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--primary-d);display:flex;align-items:center;justify-content:center;font-size:14px}
+  .opt.sel .let{background:var(--primary);color:#fff}
+  .opt.right{border-color:var(--ok);background:#EAF6EF} .opt.right .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--err);background:#FBECEA} .opt.wrong .let{background:var(--err);color:#fff}
+  .opt:disabled{cursor:default;color:inherit}
+  .expl.after{border-left:4px solid var(--ok)}
+  .expl{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;font-size:15px;line-height:1.45}
+
+  /* отзыв */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .chips button.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+  .stars{display:flex;gap:6px}
+  .stars button{border:0;background:none;font-size:38px;line-height:1;padding:0 2px;color:#D9CBE6;cursor:pointer}
+  .stars button.on{color:var(--gold2)}
+  .seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+  .seg button{flex:1;border:0;border-radius:10px;padding:10px 6px;font-family:inherit;font-size:14px;font-weight:700;background:transparent;color:var(--primary-d);cursor:pointer;line-height:1.2}
+  .seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .check{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px;margin-top:14px;font-size:14px;line-height:1.4;cursor:pointer}
+  .check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--primary)}
+
+  .pid{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+  .toast{position:fixed;left:50%;top:24px;transform:translateX(-50%) scale(.9);background:var(--ok);color:#fff;max-width:92vw;text-align:center;
+    border-radius:18px;padding:16px 24px;font-weight:800;font-size:21px;line-height:1.25;opacity:0;
+    transition:opacity .35s, transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 10px 26px rgba(46,139,87,.4);pointer-events:none;z-index:30}
   .toast.show{opacity:1;transform:translateX(-50%) scale(1)}
-  .conf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:8;
-    animation:fall linear forwards}
-  @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:.1;transform:translateY(100vh) rotate(720deg)}}
+  .toast.info{background:var(--primary);font-size:17px}
+  .toast.gold{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--gold-ink);box-shadow:0 10px 26px rgba(226,180,67,.6)}
+  /* новогоднее: снежинки, шары, звёзды вместо конфетти */
+  .flake{position:fixed;top:-48px;pointer-events:none;z-index:29;animation:fall linear forwards}
+  .flake>svg{display:block;width:100%;height:100%;animation:sway ease-in-out infinite alternate}
+  @keyframes fall{0%{opacity:1;transform:translateY(0)}85%{opacity:1}100%{opacity:0;transform:translateY(108vh)}}
+  @keyframes sway{from{transform:translateX(-12px) rotate(-20deg)}to{transform:translateX(12px) rotate(20deg)}}
+  /* гирлянда из ёлочных шаров */
+  .garland{display:block;width:calc(100% + 32px);margin:-16px -16px 2px;height:auto;pointer-events:none}
+  .garland .b{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate}
+  .garland .b:nth-child(2n){animation-duration:2.6s;animation-delay:-.8s}
+  .garland .b:nth-child(3n){animation-duration:3.8s;animation-delay:-1.6s}
+  @keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .snow i{position:absolute;top:-30px;display:block;animation:snowfall linear infinite}
+  .snow i svg{display:block;width:100%;height:100%;animation:sway ease-in-out infinite alternate}
+  @keyframes snowfall{to{transform:translateY(112vh)}}
+  @media (prefers-reduced-motion:reduce){.garland .b,.snow i,.flake>svg{animation:none}}
+
+  /* ссылки и QR для организатора */
+  .panel{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+  .panel h2{margin-bottom:6px}
+  a.link{color:var(--primary-d);word-break:break-all}
+  .mode{font-size:13px;padding:10px 12px;border-radius:12px;background:#FFF4D6;margin-bottom:12px;line-height:1.4}
+  .mode.on{background:#DFF3EA}
+  .qr-over{position:fixed;inset:0;background:var(--bg);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .qr-over h1{font-size:clamp(22px,4vw,44px);max-width:900px}
+  .qrbox{background:#fff;padding:18px;border-radius:24px;box-shadow:0 6px 24px rgba(109,46,140,.15);display:inline-block}
+  .qrbox svg{display:block}
+  .qr-over .small{margin-top:14px;word-break:break-all;max-width:700px}
+
+  .steps i.gold{background:#F6EACB}
+  .steps i.gold.on{background:linear-gradient(90deg,var(--gold1),var(--gold2))}
+  .tile.purple{background:linear-gradient(135deg,var(--primary),#9B40A6);color:#fff;box-shadow:0 6px 16px rgba(109,46,140,.28)}
+  .tile.purple .ic{background:rgba(255,255,255,.22)} .tile.purple .ic svg{stroke:#fff}
+  .left{font-size:13px;color:var(--muted);margin:8px 2px 0;line-height:1.4}
+  .card .t{padding-right:34px}
+  .card.gold .t{padding-right:0}
+  /* экран телевизора на стенде */
+  .tv{position:fixed;inset:0;display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:center;padding:4vh 5vw;
+    background:radial-gradient(circle at 85% 15%,#EADCF5 0,transparent 45%),radial-gradient(circle at 10% 95%,#FBEFD0 0,transparent 40%),var(--bg);overflow:hidden}
+  .tv .logo{height:6.5vh;margin-bottom:2.4vh}
+  .tv>div:not(.snow){position:relative;z-index:1}
+  .tv .garland{position:fixed;top:0;left:0;width:100vw;margin:0;z-index:1}
+  .tv h1{font-size:3.2vw;line-height:1.08;margin:0 0 1.6vh;color:var(--primary-d)}
+  .tv h1 span{color:var(--ink)}
+  .tv .lead{font-size:1.4vw;line-height:1.35;color:var(--muted);margin:0 0 2.6vh}
+  .tv .tsteps{display:flex;flex-direction:column;gap:1.4vh;margin-bottom:2.8vh}
+  .tv .tstep{display:flex;align-items:center;gap:1.2vw;font-size:1.5vw;font-weight:600;line-height:1.25}
+  .tv .tstep i{flex:none;width:2.9vw;height:2.9vw;border-radius:1vw;background:var(--primary);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.6vw}
+  .tv .now{background:#fff;border-radius:1.6vw;padding:2.2vh 1.8vw;box-shadow:0 .6vw 2vw rgba(109,46,140,.12)}
+  .tv .now .lbl{font-size:1.05vw;font-weight:800;letter-spacing:.08em;color:var(--primary)}
+  .tv .now .lbl.live{color:var(--err)}
+  .tv .now .lbl.live::before{content:"";display:inline-block;width:.8vw;height:.8vw;border-radius:50%;background:var(--err);margin-right:.6vw;animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .tv .now .ttl{font-size:2vw;font-weight:800;line-height:1.2;margin:.6vh 0}
+  .tv .now .plc{font-size:1.3vw;color:var(--muted)}
+  .tv .gold-line{margin-top:2.4vh;display:flex;align-items:center;gap:1vw;border-radius:1.4vw;padding:1.8vh 1.6vw;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--gold-ink);font-size:1.45vw;font-weight:700;line-height:1.25}
+  .tv .gold-line svg{width:2.6vw;height:2.6vw;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tv .gold-line::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:300% 100%;animation:shine 3.4s ease-in-out infinite}
+  .tv .right{text-align:center}
+  .tv .qrbox{padding:2vw;border-radius:2.4vw}
+  .tv .scan{font-size:2vw;font-weight:800;color:var(--primary-d);margin-top:2.6vh}
+  .tv .url{font-size:1.1vw;color:var(--muted);margin-top:.8vh}
 </style>
 </head>
 <body>
@@ -144,142 +256,1136 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* QR-генератор: QRCode for JavaScript (c) 2009 Kazuhiko Arase, MIT license. DENSO WAVE: «QR Code» — товарный знак. */
+var QRLite=(function(){var M={};function require(p){return M[p.replace("./","")];}
+(function(){var module={exports:{}};module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+M["QRMode"]=module.exports;})();
+(function(){var module={exports:{}};module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+M["QRErrorCorrectLevel"]=module.exports;})();
+(function(){var module={exports:{}};var QRMath = {
+	glog : function(n) {
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		return QRMath.LOG_TABLE[n];
+	},
+	gexp : function(n) {
+		while (n < 0) {
+			n += 255;
+		}
+		while (n >= 256) {
+			n -= 255;
+		}
+		return QRMath.EXP_TABLE[n];
+	},
+	EXP_TABLE : new Array(256),
+	LOG_TABLE : new Array(256)
+};
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+module.exports = QRMath;
+
+M["QRMath"]=module.exports;})();
+(function(){var module={exports:{}};var QRMath = require('./QRMath');
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+	var offset = 0;
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+QRPolynomial.prototype = {
+	get : function(index) {
+		return this.num[index];
+	},
+	getLength : function() {
+		return this.num.length;
+	},
+	multiply : function(e) {
+		var num = new Array(this.getLength() + e.getLength() - 1);
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+		return new QRPolynomial(num, 0);
+	},
+	mod : function(e) {
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+		var num = new Array(this.getLength() );
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+module.exports = QRPolynomial;
+
+M["QRPolynomial"]=module.exports;})();
+(function(){var module={exports:{}};module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+M["QRMaskPattern"]=module.exports;})();
+(function(){var module={exports:{}};var QRMode = require('./QRMode');
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+QR8bitByte.prototype = {
+	getLength : function() {
+		return this.data.length;
+	},
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+module.exports = QR8bitByte;
+
+M["QR8bitByte"]=module.exports;})();
+(function(){var module={exports:{}};function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+QRBitBuffer.prototype = {
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	getLengthInBits : function() {
+		return this.length;
+	},
+	putBit : function(bit) {
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+		this.length++;
+	}
+};
+module.exports = QRBitBuffer;
+
+M["QRBitBuffer"]=module.exports;})();
+(function(){var module={exports:{}};var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+QRRSBlock.RS_BLOCK_TABLE = [
+	// L
+	// M
+	// Q
+	// H
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+	var length = rsBlock.length / 3;
+	var list = [];
+	for (var i = 0; i < length; i++) {
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	return list;
+};
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+module.exports = QRRSBlock;
+
+M["QRRSBlock"]=module.exports;})();
+(function(){var module={exports:{}};var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+var QRUtil = {
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+    getBCHDigit : function(data) {
+        var digit = 0;
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+        return digit;
+    },
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+    getMask : function(maskPattern, i, j) {
+        switch (maskPattern) {
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+        var a = new QRPolynomial([1], 0);
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+        return a;
+    },
+    getLengthInBits : function(mode, type) {
+        if (1 <= type && type < 10) {
+            // 1 - 9
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else if (type < 27) {
+            // 10 - 26
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else if (type < 41) {
+            // 27 - 40
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+    getLostPoint : function(qrCode) {
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+        // LEVEL1
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount; col++) {
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+                for (var r = -1; r <= 1; r++) {
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+                    for (var c = -1; c <= 1; c++) {
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+        // LEVEL2
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+        // LEVEL3
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+        // LEVEL4
+        var darkCount = 0;
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+        return lostPoint;       
+    }
+};
+module.exports = QRUtil;
+
+M["QRUtil"]=module.exports;})();
+(function(){var module={exports:{}};
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+QRCode.prototype = {
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	makeImpl : function(test, maskPattern) {
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		for (var row = 0; row < this.moduleCount; row++) {
+			this.modules[row] = new Array(this.moduleCount);
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+		this.mapData(this.dataCache, maskPattern);
+	},
+	setupPositionProbePattern : function(row, col)  {
+		for (var r = -1; r <= 7; r++) {
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			for (var c = -1; c <= 7; c++) {
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	getBestMaskPattern : function() {
+		var minLostPoint = 0;
+		var pattern = 0;
+		for (var i = 0; i < 8; i++) {
+			this.makeImpl(true, i);
+			var lostPoint = QRUtil.getLostPoint(this);
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+		return pattern;
+	},
+	createMovieClip : function(target_mc, instance_name, depth) {
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+		this.make();
+		for (var row = 0; row < this.modules.length; row++) {
+			var y = row * cs;
+			for (var col = 0; col < this.modules[row].length; col++) {
+				var x = col * cs;
+				var dark = this.modules[row][col];
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		return qr_mc;
+	},
+	setupTimingPattern : function() {
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	setupPositionAdjustPattern : function() {
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		for (var i = 0; i < pos.length; i++) {
+			for (var j = 0; j < pos.length; j++) {
+				var row = pos[i];
+				var col = pos[j];
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				for (var r = -2; r <= 2; r++) {
+					for (var c = -2; c <= 2; c++) {
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	setupTypeNumber : function(test) {
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	setupTypeInfo : function(test, maskPattern) {
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+			mod = (!test && ( (bits >> v) & 1) === 1);
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	},
+	mapData : function(data, maskPattern) {
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+			if (col === 6) col--;
+			while (true) {
+				for (var c = 0; c < 2; c++) {
+					if (this.modules[row][col - c] === null) {
+						var dark = false;
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+						if (mask) {
+							dark = !dark;
+						}
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+				row += inc;
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+	}
+};
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	var buffer = new QRBitBuffer();
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+	// padding
+	while (true) {
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+QRCode.createBytes = function(buffer, rsBlocks) {
+	var offset = 0;
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	for (var r = 0; r < rsBlocks.length; r++) {
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		dcdata[r] = new Array(dcCount);
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+	}
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+	var data = new Array(totalCodeCount);
+	var index = 0;
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+	return data;
+};
+module.exports = QRCode;
+
+M["index"]=module.exports;})();
+var QRCode=M["index"],L=M["QRErrorCorrectLevel"];
+return function(text){var q=new QRCode(-1,L.M);q.addData(text);q.make();return q;};})();
+</script>
+<script>
 /* ===================================================================
-   НАСТРОЙКИ — здесь меняются ссылки, кодовые слова, баллы и время
+   НАСТРОЙКИ — здесь меняются тексты, кодовые слова, подарки и время.
+   Время везде московское (+03:00).
    =================================================================== */
 const CONFIG = {
+  eventName: 'ФРМ-2026',
+  eventLong: '10-м Российском конгрессе «Физическая и реабилитационная медицина»',
 
-  // Ссылка на анкету (Яндекс Форма). Можно заменить в любой момент.
-  formUrl: 'https://forms.yandex.ru/cloud/6aabe082f47e73091f9bdbba',
-  // Имя скрытого вопроса в форме, куда подставляется ID участника.
-  formPidParam: 'pid',
+  // Логотип: файл logo.png лежит рядом с index.html
+  logo: 'logo.png',
 
-  // Справочник по продуктам Nutricia (плашка внизу экрана заданий)
-  guideUrl: 'https://drive.google.com/drive/folders/1QDOL7z5uqaZoPXevC9cFcXg2Sp6W2xtt?usp=drive_link',
+  // false — все задания открыты в любое время (для проверки).
+  // ПЕРЕД КОНГРЕССОМ поставить true: тогда задания работают только в своё время (windows ниже).
+  checkTime: true,
 
-  // Адрес Google Apps Script для отзывов и статистики.
-  // Пока пусто — приложение работает, данные копятся в браузере и уйдут после заполнения.
-  endpoint: 'https://script.google.com/macros/s/AKfycbxV5kqbxSKLDDgFfZ57X-NfYO7RYHWrjDf5Ydh_3bgrFEldi1guhpDuwlK4KskHy1c9fw/exec',
-
-  // Кодовые слова. Регистр, пробелы и раскладка не важны.
-  codes: {
-    anketa: ['Nutridrink'],       // слово из сообщения после анкеты
-    symposium: ['Нутритивная терапия'] // слово с финального слайда симпозиума
+  /* ---------- Награды ----------
+     За любое выполненное задание — полезные материалы.
+     За все задания — подарок, пока они есть (счёт ведёт Google Таблица, врачам число не показывается). */
+  guide: {
+    url: 'https://drive.google.com/drive/folders/13gwGc0wv3N4GFdmegIUaeEh-sFN1-FRy?usp=drive_link',
+    title: 'Полезные материалы Nutricia',
+    sub: 'Справочник по продуктам и другие материалы'
+  },
+  gift: {
+    name: 'Подарок от Nutricia',      // на билетике
+    nameIn: 'подарок от Nutricia',    // в тексте «… и получите подарок от Nutricia»
+    limit: 40                         // столько же поставьте в apps-script.gs (GIFT_LIMIT)
   },
 
-  // Баллы
-  points: { anketa: 10, quiz: 15, symposium: 30, review: 15 },
+  /* ---------- Задания ----------
+     type: 'code'   — врач вводит кодовое слово (или сканирует QR со словом — задание засчитывается само)
+     type: 'quiz'   — квиз
+     type: 'review' — отзыв после дегустации
+     Кодовые слова: регистр, пробелы, буква «ё» и раскладка клавиатуры не важны. */
+  tasks: [
+    { id: 'talks', type: 'code', super: true, icon: 'mic',
+      title: 'Доклады Nutricia',
+      when: '15 декабря · 10:45–11:45 · зал «Чехов»',
+      liveText: '🔴 Идут сейчас · зал «Чехов»',
+      section: 'Нутритивная терапия в реабилитации пациентов после инсульта',
+      subsection: 'Секция «Интересные вопросы нутрициологии»',
+      dateChips: ['15 декабря', '10:45–11:45', 'зал «Чехов»'],
+      talks: [
+        { time: '10:45–11:05', title: 'Нутриционная поддержка у больных с церебральной недостаточностью и саркопенией', speaker: 'Хорошилов И. Е., Санкт-Петербург' },
+        { time: '11:05–11:25', title: 'Алгоритмы диагностики и коррекции дисфагии', speaker: 'Хатькова С. Е., Москва' },
+        { time: '11:25–11:45', title: 'Клинические показатели и исходы по данным исследования CENTRIS', speaker: 'Суворов А. Ю., Москва' }
+      ],
+      codeHint: 'Кодовое слово появится на финальном слайде последнего доклада — оставайтесь до конца!',
+      codes: ['Нутритивная терапия'],
+      windows: [['2026-12-15T10:45:00+03:00', '2026-12-15T12:30:00+03:00']],
+      closedText: 'Доклады уже прошли. Узнать о нутритивной терапии после инсульта можно у наших экспертов на стенде Nutricia.' },
 
-  // Призы
-  prizes: [
-    { score: 40, name: 'фирменный картхолдер' },
-    { score: 70, name: 'фирменный картхолдер и обложка на документы' }
+    { id: 'quiz', type: 'quiz', icon: 'quiz',
+      title: 'Квиз «90 дней»', sub: 'Подсказки — на стенде' },
+
+    { id: 'review', type: 'review', icon: 'cup',
+      title: 'Дегустация', sub: 'Попробуйте и оцените' }
   ],
 
-  // Окно приёма кодового слова симпозиума (время московское)
-  symposium: {
-    // false — слово принимается всегда (для проверки).
-    // ПЕРЕД КОНГРЕССОМ поставить true, чтобы работало окно ниже.
-    checkTime: false,
-    start: '2026-10-09T13:45:00+03:00',
-    end:   '2026-10-09T16:00:00+03:00',
-    closedText: 'К сожалению, симпозиум уже завершился, но вы можете узнать больше о нутритивной поддержке на стенде Nutricia.'
+  /* ---------- Квиз ---------- correct — номер верного варианта, считая с нуля */
+  quiz: {
+    intro: 'Три вопроса о том, почему первые 90 дней после инсульта решают. Ответы — на стенде Nutricia: загляните к нам, эксперты подскажут!',
+    questions: [
+      { q: 'Какой период называют решающим для восстановления после инсульта?',
+        options: ['Первые 7 дней', 'Первые 30 дней', 'Первые 90 дней', 'Первый год'], correct: 2,
+        after: 'Поэтому важно, чтобы нутритивная терапия продолжалась все 90 дней, а не заканчивалась при выписке.' },
+      { q: 'В российском исследовании «Центрис» оценивали роль нутритивной терапии на всех этапах реабилитации после инсульта. Какая доля пациентов из группы нутритивной терапии к 90-му дню могла заботиться о себе без посторонней помощи?',
+        options: ['7 %', '17 %', '37 %', '73 %'], correct: 2,
+        after: 'В контрольной группе таких пациентов не было. Клинически доказано, что Nutridrink способствует улучшению восстановления.' },
+      { q: 'По данным исследования «Центрис», через год после инсульта в группе нутритивной терапии было больше пациентов без инвалидности, чем в контрольной. Во сколько раз?',
+        options: ['Число было сопоставимым', 'В 1,2 раза', 'В 2 раза', 'В 5 раз'], correct: 2,
+        after: 'В группе нутритивной терапии через год после инсульта было в 2 раза больше пациентов без инвалидности.' }
+    ],
+    source: 'Шамалов Н. А. и др. Российский неврологический журнал. 2025; 30(6): 71–90.'
   },
 
-  // Квиз. correct — номер правильного ответа, считая с нуля.
-  quiz: [
-    { n: 1,
-      q: 'Сколько вкусов в линейке Nutridrink 200 мл?',
-      options: ['<b>4</b> - банан, клубника, ваниль и шоколад',
-                '<b>3</b> - банан, клубника, ваниль',
-                '<b>2</b> - банан и ваниль'],
-      correct: 0 },                       // ПРОВЕРИТЬ
-    { n: 2,
-      q: 'Клинически доказано: применение Nutridrink 200 мл способствует снижению частоты инвалидизации...',
-      options: ['в <b>1,5</b> раза', 'в <b>2</b> раза', 'в <b>4</b> раза'],
-      correct: 1 },                       // ПРОВЕРИТЬ
-    { n: 3,
-      q: 'Сколько пациентов, получавших Nutridrink, смогли заботиться о себе без посторонней помощи к 90-му дню после инсульта?',
-      options: ['<b>5%</b> пациентов', '<b>20%</b> пациентов', '<b>37%</b> пациентов'],
-      correct: 2 }
-  ],
+  /* ---------- Отзыв после дегустации ---------- */
+  review: {
+    products: ['Нутридринк · банан', 'Нутридринк · шоколад', 'Нутридринк · клубника', 'Нутридринк · ваниль', 'Нутилис Клиар',
+               'Нутризон Эдванст Диазон', 'Нутризон Эдванст Диазон HE HP', 'Нутризон Эдванст Кубизон'],
+    recommend: ['Да', 'Скорее да', 'Пока не знаю']
+  },
 
-  // Логотип: положите файл logo.png рядом с index.html. Пока его нет — показывается рамка.
-  logo: 'logo.png'
+  /* ---------- Расписание для экрана телевизора на стенде (?mode=tv) ---------- */
+  schedule: [
+    { start: '2026-12-15T10:45:00+03:00', end: '2026-12-15T11:45:00+03:00',
+      title: 'Доклады Nutricia: нутритивная терапия в реабилитации после инсульта', place: 'Зал «Чехов»' }
+  ]
 };
+
+// Адрес веб-приложения Google Apps Script (…/exec) — статистика, отзывы и счёт подарков.
+// Пока пусто — тестовый режим: подарок получает каждый, кто выполнил задания, а события копятся на телефоне.
+const STATS_URL = 'https://script.google.com/macros/s/AKfycbza2MDxX5udLcRz--3YdqhKnyKGeqmZWQmSAF2EcHYsYdvfFfAKrvG2X99KLnZRAHYrOg/exec';
 /* =================== конец настроек =================== */
 
-const MAX = CONFIG.points.anketa + CONFIG.points.quiz + CONFIG.points.symposium + CONFIG.points.review;
-const HINT = 'Будьте внимательны при введении кодовых слов, опечатки будут засчитаны как ошибка.';
-const QUIZ_HINT = 'Подсказки для вас мы оставили на стенде Nutricia в выставочной зоне.<br>Загляните туда и наши эксперты с удовольствием помогут вам!';
-const norm = s => (s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
-/* раскладка клавиатуры: «Nutridrink», набранное по-русски, тоже засчитывается */
+const P = new URLSearchParams(location.search);
+const MODE = P.get('mode') === 'tv' ? 'tv' : P.get('mode') === 'links' ? 'links' : 'game';
+const BASE_URL = location.origin + location.pathname;
+
+// ?now=2026-12-14T12:20 — подменить время для проверки (московское)
+const NOW_SHIFT = (() => {
+  const v = P.get('now'); if (!v) return 0;
+  const t = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(v) ? v : v + '+03:00').getTime();
+  return isNaN(t) ? 0 : t - Date.now();
+})();
+const nowMs = () => Date.now() + NOW_SHIFT;
+const ms = s => new Date(s).getTime();
+const mskDay = t => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
+const mskTime = t => new Date(t + 3 * 3600e3).toISOString().slice(11, 16);
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const mskDate = t => { const d = new Date(t + 3 * 3600e3); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = {}; CONFIG.tasks.forEach(t => T[t.id] = t);
+const G = CONFIG.gift;
+
+/* ---------- кодовые слова: регистр, ё, пробелы и раскладка не важны ---------- */
+const norm = s => (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, '');
 const RU = 'йцукенгшщзхъфывапролджэячсмитьбю', EN = 'qwertyuiop[]asdfghjkl;\'zxcvbnm,.';
-const swap = (s, from, to) => s.split('').map(c => {
-  const i = from.indexOf(c); return i >= 0 ? to[i] : c;
-}).join('');
+const swap = (s, a, b) => s.split('').map(c => { const i = a.indexOf(c); return i >= 0 ? b[i] : c; }).join('');
 function variants(s){
-  const n = norm(s);
-  return [n, norm(swap(n, RU, EN)), norm(swap(n, EN, RU))];
+  const low = (s || '').toLowerCase().replace(/ё/g, 'е');
+  return [norm(low), norm(swap(low, EN, RU)), norm(swap(low, RU, EN))];
 }
+const matches = (input, codes) => { const v = variants(input); return !!v[0] && codes.map(norm).some(c => v.indexOf(c) >= 0); };
 
-/* ---------- сохранение прогресса ---------- */
-const KEY = 'neuroquest2026';
-let S;
+/* ---------- состояние на телефоне врача ---------- */
+const KEY = 'frm2026_quest_v3', QKEY = 'frm2026_queue';
+let S, screen = 'welcome', msg = '', msgType = '';
 function load(){
-  // ?reset в адресе — начать игру заново (для проверки)
-  if (/[?&#]reset/.test(location.search + location.hash)) {
-    try { localStorage.removeItem(KEY); localStorage.removeItem('neuroquest2026_queue') } catch(e){}
-    try { history.replaceState(null, '', location.pathname) } catch(e){}
-  }
-  try { S = JSON.parse(localStorage.getItem(KEY)) } catch(e){ S = null }
-  if (!S || !S.pid) {
-    S = { pid: (Date.now().toString(36) + Math.random().toString(36).slice(2,6)).toUpperCase(),
-          started: new Date().toISOString(), screen:'welcome',
-          done:{anketa:false,quiz:false,symposium:false,review:false},
-          quizSel:{}, review:'', prizes:[] };
-    save();
-  }
-  S.msg=''; S.msgType='';
+  if (P.has('reset')) { try { localStorage.removeItem(KEY); localStorage.removeItem(QKEY); } catch(e){} }
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){ S = null; }
+  if (!S || !S.pid) S = { pid: (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).toUpperCase(), started: false };
+  S.done = S.done || {};
+  S.q = S.q || { idx: 0, sel: {}, ok: {} };
+  S.rv = S.rv || { prod: [], rating: 0, rec: '', text: '' };
+  save();
 }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)) } catch(e){} }
-const score = () => Object.keys(S.done).reduce((a,k)=>a + (S.done[k] ? CONFIG.points[k] : 0), 0);
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+const claimCode = () => S.pid.slice(-4);
+const doneCount = () => CONFIG.tasks.filter(t => S.done[t.id]).length;
+const allDone = () => doneCount() === CONFIG.tasks.length;
 
-/* ---------- статистика и отзывы ---------- */
-const QKEY = 'neuroquest2026_queue';
-function queue(){ try { return JSON.parse(localStorage.getItem(QKEY)) || [] } catch(e){ return [] } }
-function track(event, extra){
-  const row = Object.assign({ pid:S.pid, event, score:score(), ts:new Date().toISOString() }, extra||{});
-  const q = queue(); q.push(row);
-  try { localStorage.setItem(QKEY, JSON.stringify(q)) } catch(e){}
-  flush();
+/* ---------- время заданий ---------- */
+function winState(t){
+  if (!CONFIG.checkTime || !t.windows) return 'live';
+  const n = nowMs();
+  if (t.windows.some(w => n >= ms(w[0]) && n <= ms(w[1]))) return 'live';
+  return t.windows.some(w => ms(w[0]) > n) ? 'soon' : 'closed';
 }
-function flush(){
-  if (!CONFIG.endpoint) return;
-  const q = queue(); if (!q.length) return;
-  try { localStorage.setItem(QKEY, '[]') } catch(e){}
-  fetch(CONFIG.endpoint, { method:'POST', mode:'no-cors',
-      headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({rows:q}) })
-    .catch(() => { // не ушло — вернём в очередь
-      try { localStorage.setItem(QKEY, JSON.stringify(q.concat(queue()))) } catch(e){}
-    });
-}
-window.addEventListener('online', flush);
-
-/* ---------- время ---------- */
-const now = () => new Date();
-const SYMP = { start: new Date(CONFIG.symposium.start), end: new Date(CONFIG.symposium.end) };
-function sympState(){
-  if (!CONFIG.symposium.checkTime) return 'live';
-  const n = now();
-  if (n < SYMP.start) return 'soon';
-  if (n <= SYMP.end)  return 'live';
-  return 'closed';
-}
-function left(ms){
-  const m = Math.round(ms/60000), h = Math.floor(m/60), mm = m%60;
-  if (m > 1440) return null;
+const nextStart = t => Math.min.apply(null, t.windows.map(w => ms(w[0])).filter(x => x > nowMs()));
+function left(d){
+  const m = Math.max(1, Math.round(d / 60000)), h = Math.floor(m / 60), mm = m % 60;
+  if (m > 720) return null;
   return h ? h + ' ч ' + mm + ' мин' : mm + ' мин';
+}
+function statusLine(t){
+  if (S.done[t.id]) return '✓ Выполнено';
+  if (!t.windows) return t.sub || '';
+  const st = winState(t);
+  if (st === 'closed') return 'Время вышло';
+  if (!CONFIG.checkTime) return t.when;
+  if (st === 'live') return t.liveText || 'Доступно сейчас';
+  const l = left(nextStart(t) - nowMs());
+  return l ? '⏳ Начнётся через ' + l : t.when;
 }
 
 /* ---------- иконки ---------- */
@@ -287,312 +1393,449 @@ const I = {
   mic:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 9h6M7 12h10"/></svg>',
   quiz:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>',
   cup:'<svg viewBox="0 0 24 24"><path d="M7 3h10l-1.5 17a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z"/><path d="M7.5 9h9"/></svg>',
+  drop:'<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
   gift:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg>',
-  card:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 14.5h5"/></svg>',
+  ticket:'<svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/><path d="M8 10.5l.9 1.7 1.9.3-1.4 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3z"/></svg>',
   pen:'<svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l10.5-10.5a2.1 2.1 0 1 1 3 3L9 19l-4 1z"/></svg>',
-  book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M12 8v6m0 0l-2.2-2.2M12 14l2.2-2.2"/></svg>'
+  book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M12 8v6m0 0l-2.2-2.2M12 14l2.2-2.2"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
 };
 
-/* ---------- куски разметки ---------- */
-function logo(){
-  return '<div class="logo"><img src="' + CONFIG.logo + '" alt="Nutridrink" ' +
-    'onerror="this.outerHTML=\'<span class=&quot;ph&quot;>логотип Nutridrink</span>\'"></div>';
-}
-function progress(){
-  const sc = score(), p1 = CONFIG.prizes[0].score, p2 = CONFIG.prizes[1].score;
-  return '<div class="score">' +
-    '<div class="score-top"><span>Ваши баллы</span><span><b>' + sc + '</b> / ' + MAX + '</span></div>' +
-    '<div class="bar"><div class="bar-fill" style="width:' + (sc/MAX*100) + '%"></div>' +
-      '<div class="mark" style="left:' + (p1/MAX*100) + '%"></div>' +
-      '<div class="mark-l silver' + (sc >= p1 ? ' got' : '') + '" style="left:' + (p1/MAX*100) + '%">' +
-        I.gift + '<span>' + p1 + '</span></div>' +
-      '<div class="mark-l gold end' + (sc >= p2 ? ' got' : '') + '" style="left:100%">' +
-        I.gift + '<span>' + p2 + '</span></div>' +
-    '</div><div class="marks"></div></div>';
-}
-const home = '<button class="btn" onclick="go(\'hub\')">На главную</button>';
-
-/* ---------- экраны ---------- */
-const screens = {
-
-welcome: () => logo() + '<main>' +
-  '<p>Уважаемый коллега!</p>' +
-  '<p>Команда <b>Nutricia</b> рада приветствовать Вас на “Нейроконгрессе-2026”.</p>' +
-  '<p>Пройдите <b>НейроКвест</b> и узнайте, почему нутритивная терапия - неотъемлемый компонент восстановления после инсульта.</p>' +
-  '<p><b>Как играть:</b></p>' +
-  '<ol><li>в течение дня <b>выполните задания</b></li>' +
-  '<li>каждое выполненное задание принесет вам <b>призовые баллы</b></li>' +
-  '<li>наибольшее количество баллов Вы получите за <b>посещение симпозиума Nutricia</b></li>' +
-  '<li><b>обменяйте баллы на призы</b> на стенде Nutricia</li></ol>' +
-  '<div class="tile silver"><span class="ic">' + I.card + '</span>' +
-    '<span><span class="n">' + CONFIG.prizes[0].score + ' БАЛЛОВ</span>' +
-    '<div class="v">' + CONFIG.prizes[0].name + '</div></span></div>' +
-  '<div class="tile gold"><span class="ic">' + I.gift + '</span>' +
-    '<span><span class="n">' + CONFIG.prizes[1].score + ' БАЛЛОВ</span>' +
-    '<div class="v">' + CONFIG.prizes[1].name + '</div></span></div>' +
-  '<div class="spacer"></div>' +
-  (S.started2 ? '<button class="btn" onclick="go(\'hub\')">К заданиям</button>'
-              : '<button class="btn" onclick="start()">Начать игру!</button>') + '</main>',
-
-anketa: () => logo() + progress() + '<main>' +
-  '<span class="badge">' + CONFIG.points.anketa + '<br>баллов</span>' +
-  '<h2>Знакомство</h2>' +
-  '<p>Пожалуйста, заполните анкету.<br>' +
-  'После отправки анкеты вы увидите кодовое слово.<br>' +
-  'Введите его в поле ниже и получите первые призовые баллы.</p>' +
-  '<button class="btn primary" onclick="openForm()">Заполнить анкету</button>' +
-  '<div class="spacer"></div>' +
-  '<input class="input" id="code" placeholder="Введите кодовое слово" autocomplete="off" autocapitalize="off">' +
-  '<div class="small">' + HINT + '</div>' +
-  '<div class="msg ' + S.msgType + '">' + S.msg + '</div>' +
-  '<div class="row">' + home + '<button class="btn" onclick="checkCode(\'anketa\')">Далее</button></div></main>',
-
-hub: () => {
-  const st = sympState();
-  let sympSt, sympCls = 'card gold';
-  if (S.done.symposium) { sympSt = '✓ Выполнено'; sympCls += ' done'; }
-  else if (!CONFIG.symposium.checkTime) { sympSt = '09 октября (пт) · 13:45–15:15 · зал «Пушкин»'; }
-  else if (st === 'soon') {
-    const l = left(SYMP.start - now());
-    sympSt = l ? '⏳ Начнётся через ' + l + ' · зал «Пушкин»' : '09 октября (пт) · 13:45–15:15 · зал «Пушкин»';
+/* ---------- новогоднее оформление ---------- */
+const XMAS = ['#6D2E8C', '#E2B443', '#B455B0', '#C9CEDC', '#9B40A6', '#F2C95C'];
+const bauble = (x, len, r, color) =>
+  '<g class="b"><line x1="' + x + '" y1="0" x2="' + x + '" y2="' + len + '" stroke="#B7A3C9" stroke-width="1"/>' +
+  '<rect x="' + (x - 3.2) + '" y="' + (len - 1) + '" width="6.4" height="5" rx="1.2" fill="#C7A55A"/>' +
+  '<circle cx="' + x + '" cy="' + (len + 3 + r) + '" r="' + r + '" fill="' + color + '"/>' +
+  '<ellipse cx="' + (x - r * .35) + '" cy="' + (len + 3 + r * .6) + '" rx="' + (r * .28) + '" ry="' + (r * .42) + '" fill="#fff" opacity=".45"/></g>';
+function garland(wide){
+  // нить провисает дугами, шары висят в нижних точках дуг и между ними
+  const W = wide ? 1600 : 520, n = wide ? 15 : 7, step = W / n;
+  let path = 'M0 4', balls = '';
+  for (let k = 0; k < n; k++) {
+    const x0 = k * step, xm = x0 + step / 2, x1 = x0 + step;
+    path += ' Q' + xm + ' 26 ' + x1 + ' 4';
+    const sag = 15; // точка нити под шаром
+    const r = [10, 8, 11, 9, 8.5, 10.5][k % 6], len = [14, 22, 10, 26, 18, 12][k % 6];
+    balls += '<g transform="translate(0,' + sag + ')">' + bauble(xm, len, r, XMAS[k % XMAS.length]) + '</g>';
   }
-  else if (st === 'live') { sympSt = '🔴 Идёт сейчас · зал «Пушкин»'; sympCls += ' live'; }
-  else { sympSt = 'Время вышло'; sympCls += ' closed'; }
+  return '<svg class="garland" viewBox="0 0 ' + W + ' ' + (wide ? 80 : 74) + '" preserveAspectRatio="xMidYMin meet" aria-hidden="true">' +
+    '<path d="' + path + '" fill="none" stroke="#B7A3C9" stroke-width="1.5"/>' + balls + '</svg>';
+}
+const SNOWFLAKE = c => '<svg viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round">' +
+  '<path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9.6 3.8L12 6l2.4-2.2M9.6 20.2L12 18l2.4 2.2M3.4 10.2l3.2-.9-.9-3.2M20.6 13.8l-3.2.9.9 3.2M5.7 17.9l.9-3.2-3.2-.9M18.3 6.1l-.9 3.2 3.2.9"/></svg>';
+const BALL = c => '<svg viewBox="0 0 24 30"><rect x="9.3" y="1" width="5.4" height="4.5" rx="1.2" fill="#C7A55A"/><circle cx="12" cy="17.5" r="10.5" fill="' + c + '"/>' +
+  '<path d="M2.2 15.5c6 2.4 13.6 2.4 19.6 0" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none"/>' +
+  '<ellipse cx="8.2" cy="13.5" rx="2.6" ry="3.8" fill="#fff" opacity=".5"/></svg>';
+const STAR = c => '<svg viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z" fill="' + c + '"/></svg>';
 
-  const locked = !S.done.anketa;
-  const card = (key, cls, ico, title, st2, tag) =>
-    '<button class="' + cls + (S.done[key] && cls.indexOf('done') < 0 ? ' done' : '') + (locked ? ' locked' : '') +
-      '" onclick="' + (locked ? 'lockHint()' : 'go(\'' + key + '\')') + '">' +
-    '<span class="pts">' + (S.done[key] ? '✓ ' : '+') + CONFIG.points[key] + '</span>' +
-    (tag ? '<span class="tag">' + tag + '</span>' : '') +
-    '<span class="ico">' + ico + '</span><span class="t">' + title + '</span>' +
-    '<span class="st">' + (locked ? '🔒 Сначала заполните анкету' : st2) + '</span></button>';
+/* ---------- общие куски экрана ---------- */
+const logo = () => (MODE === 'tv' ? '' : garland(false)) + '<div class="logo"><img src="' + esc(CONFIG.logo) + '" alt="Nutricia" onerror="this.outerHTML=\'<span class=&quot;ph&quot;>логотип Nutricia</span>\'"></div>';
+const home = '<button class="btn" onclick="go(\'hub\')">На главную</button>';
+const msgBox = () => '<div class="msg ' + msgType + '">' + msg + '</div>';
+const tile = (cls, ico, n, v, d) => '<div class="tile ' + cls + '"><span class="ic">' + I[ico] + '</span><span>' +
+  (n ? '<span class="n">' + n + '</span>' : '') + '<div class="v">' + v + '</div>' + (d ? '<div class="d">' + d + '</div>' : '') + '</span></div>';
 
-  const sc = score(), p1 = CONFIG.prizes[0], p2 = CONFIG.prizes[1];
-  let prize;
-  if (sc >= p2.score) prize = '<div class="prizebox win">' + I.gift +
-      '<div><b>Ваш приз: ' + p2.name + '</b><div class="small">Покажите этот экран сотруднику на стенде Nutricia</div></div></div>';
-  else if (sc >= p1.score) prize = '<div class="prizebox win">' + I.gift +
-      '<div><b>Ваш приз: ' + p1.name + '</b><div class="small">До следующего приза (' + p2.name + ') — ' + (p2.score - sc) + ' баллов</div></div></div>';
-  else prize = '<div class="prizebox">' + I.gift +
-      '<div><b>До приза «' + p1.name + '» — ' + (p1.score - sc) + ' баллов</b></div></div>';
+function progress(){
+  return '<div class="score"><div class="score-top"><span>Выполнено заданий</span><span><b>' + doneCount() + '</b> / ' + CONFIG.tasks.length + '</span></div>' +
+    '<div class="steps" style="margin:0">' + CONFIG.tasks.map(t => '<i class="' + (S.done[t.id] ? 'on' : '') + (t.super ? ' gold' : '') + '"></i>').join('') + '</div></div>';
+}
 
-  const anketaTile = S.done.anketa
-    ? '<button class="wide done-wide" onclick="go(\'anketa\')"><span class="ic">' + I.pen + '</span>' +
-      '<span class="pts">✓ ' + CONFIG.points.anketa + '</span>' +
-      '<span><b>Знакомство. Анкета заполнена</b></span></button>'
-    : '<button class="wide accent" onclick="go(\'anketa\')"><span class="ic">' + I.pen + '</span>' +
-      '<span class="pts">+' + CONFIG.points.anketa + '</span>' +
-      '<span><b>Знакомство. Заполните анкету</b></span></button>';
+/* билетик на подарок */
+function ticket(){
+  const c = S.claim, issued = c.issued;
+  return '<div class="prize gold' + (issued ? ' issued' : '') + '"><div class="prize-main">' +
+    '<span class="n">★ ПОДАРОК ВАШ!</span><div class="v">' + esc(G.name) + '</div>' +
+    (issued ? '<div class="d"><b>✓ Подарок получен. Спасибо!</b></div>'
+            : '<div class="d">Покажите этот экран сотруднику на стенде Nutricia</div><div class="code">' + claimCode() + '</div>') +
+    '</div>' +
+    (issued ? '<div class="prize-side done">' + I.check + '<span>Выдан</span></div>'
+            : '<button class="prize-side" onclick="issue()">' + I.gift + '<span>Подарок<br>выдан</span><small>нажимает<br>сотрудник</small></button>') +
+    '</div>';
+}
+function guideLink(){
+  const open = doneCount() > 0;
+  return open
+    ? '<a class="wide accent" href="' + esc(CONFIG.guide.url) + '" target="_blank" rel="noopener" onclick="track(\'Открыл материалы\')">' +
+        '<span class="ic">' + I.book + '</span><span><b>' + esc(CONFIG.guide.title) + '</b><span class="small">Ваш подарок за участие — нажмите, чтобы открыть</span></span></a>'
+    : '<a class="wide locked" href="#" onclick="toast(\'Выполните любое задание — и материалы ваши\',\'info\',false);return false">' +
+        '<span class="ic">' + I.book + '</span><span><b>' + esc(CONFIG.guide.title) + '</b><span class="small">🔒 Откроется после первого выполненного задания</span></span></a>';
+}
+function rewardArea(){
+  let out = '';
+  if (allDone()) {
+    const c = S.claim || {};
+    if (c.state === 'won') out += ticket();
+    else if (c.state === 'out') out += '<div style="margin-top:14px">' + tile('gray', 'gift', 'ВСЕ ЗАДАНИЯ ВЫПОЛНЕНЫ!', 'Подарки уже разобраны', 'Спасибо за участие! Полезные материалы Nutricia — ваши.') + '</div>';
+    else if (c.state === 'error') out += '<div style="margin-top:14px">' + tile('gray', 'clock', 'ВСЕ ЗАДАНИЯ ВЫПОЛНЕНЫ!', 'Не удалось проверить подарки', 'Проверьте интернет и попробуйте ещё раз.') + '</div>' +
+      '<button class="btn primary" onclick="claimGift(true)">Проверить ещё раз</button>';
+    else out += '<div style="margin-top:14px">' + tile('purple', 'clock', 'ВСЕ ЗАДАНИЯ ВЫПОЛНЕНЫ!', 'Проверяем, остались ли подарки…') + '</div>';
+  } else {
+    const rest = CONFIG.tasks.filter(t => !S.done[t.id]).map(t => t.title);
+    out += '<div class="prizebox">' + I.gift + '<div><b>Выполните все задания и получите ' + esc(G.nameIn) + '</b>' +
+      '<div class="left">Количество подарков ограничено. Осталось: ' + rest.join(', ') + '</div></div></div>';
+  }
+  return out + guideLink();
+}
 
-  return logo() + progress() + '<main>' + anketaTile + '<div class="grid" style="margin-top:12px">' +
-    card('symposium', sympCls, I.mic, 'Посетите симпозиум Nutricia', sympSt, '★ СУПЕР-ЗАДАНИЕ') +
-    card('quiz', 'card', I.quiz, 'Квиз о продуктах', S.done.quiz ? 'Выполнено' : 'Подсказки — на стенде') +
-    card('review', 'card', I.cup, 'Поделитесь мнением', S.done.review ? 'Выполнено' : 'Стенд Nutricia') +
-    '</div>' + prize +
-    '<button class="wide guide' + (locked ? ' locked' : '') + '" onclick="' + (locked ? 'lockHint()' : 'openGuide()') + '">' +
-      '<span class="ic">' + I.gift + '</span><span><b>Скачать справочник по продуктам Nutricia</b>' +
-      (locked ? '<div class="small">🔒 Доступно после заполнения анкеты</div>' : '') + '</span></button>' +
-    '<div class="pid">ID участника: ' + S.pid + '</div><div class="spacer"></div></main>';
-},
+function card(t){
+  const st = winState(t), done = !!S.done[t.id];
+  const cls = 'card' + (t.super ? ' gold' : '') + (done ? ' done' : '') +
+    (!done && st === 'closed' ? ' closed' : '') + (t.super && !done && CONFIG.checkTime && st === 'live' ? ' live' : '');
+  return '<button class="' + cls + '" onclick="go(\'t:' + t.id + '\')">' +
+    (done ? '<span class="pts">✓</span>' : '') +
+    (t.super ? '<span class="tag">★ ГЛАВНОЕ ЗАДАНИЕ</span>' : '') +
+    '<span class="ico">' + I[t.icon] + '</span><span class="t">' + t.title + '</span>' +
+    '<span class="st">' + statusLine(t) + '</span></button>';
+}
+const doneScreen = (title, text) => logo() + progress() + '<main><h2>' + title + '</h2>' + text +
+  (allDone() ? '' : '<p class="small">Полезные материалы Nutricia уже ждут вас на главной.</p>') +
+  '<div class="spacer"></div>' + home + '</main>';
 
-/* --- квиз --- */
-quiz: () => logo() + progress() + '<main>' +
-  '<span class="badge">' + CONFIG.points.quiz + '<br>баллов</span>' +
-  '<h2>Квиз о продуктах</h2>' +
-  (S.done.quiz
-    ? '<p class="msg ok">✓ Квиз пройден. Вам зачислено ' + CONFIG.points.quiz + ' призовых баллов.</p>'
-    : '<p>Время квиза!<br>Предлагаем вам ответить на несколько вопросов.</p>' +
-      '<p>Подсказки для вас мы оставили на стенде Nutricia в выставочной зоне.</p>' +
-      '<p>Загляните туда и наши эксперты с удовольствием помогут вам узнать больше о нутритивной поддержке и ее роли в реабилитации после инсульта.</p>') +
-  '<div class="spacer"></div>' +
-  (S.done.quiz ? home
-    : '<div class="row">' + home + '<button class="btn" onclick="go(\'q0\')">Далее</button></div>') +
-  '</main>',
-
-quizOk: () => logo() + progress() + '<main><h2>Квиз о продуктах</h2>' +
-  '<p>Вы блестяще справились с вопросами!</p>' +
-  '<p>Вам зачислено <b>' + CONFIG.points.quiz + ' призовых баллов.</b></p>' +
-  '<div class="spacer"></div>' + home + '</main>',
-
-quizFail: () => logo() + progress() + '<main><h2>Квиз о продуктах</h2>' +
-  '<p>Похоже, один из ответов был выбран неверно.</p>' +
-  '<p>Попробуйте еще раз. Вы можете воспользоваться помощью наших экспертов на стенде!</p>' +
-  '<div class="spacer"></div>' +
-  '<button class="btn" onclick="go(\'q0\')">Вернуться к вопросам</button>' + home + '</main>',
-
-/* --- симпозиум --- */
-symposium: () => {
-  const st = sympState();
-  if (S.done.symposium) return logo() + progress() + '<main><h2>Супер!</h2>' +
-    '<p>Спасибо, что посетили симпозиум Nutricia!</p>' +
-    '<p>Вам зачислено <b>' + CONFIG.points.symposium + ' призовых баллов.</b></p>' +
-    '<div class="spacer"></div>' + home + '</main>';
-  if (st === 'closed') return logo() + progress() + '<main>' +
-    '<h2>Посетите симпозиум Nutricia</h2><p>' + CONFIG.symposium.closedText + '</p>' +
-    '<div class="spacer"></div>' + home + '</main>';
-  return logo() + progress() + '<main>' +
-    '<span class="badge gold">' + CONFIG.points.symposium + '<br>баллов</span>' +
-    '<h2>Посетите симпозиум Nutricia</h2>' +
-    '<p><b>«Нутритивная терапия как базис успешной реабилитации после инсульта: от клинических рекомендаций к экономической эффективности»</b></p>' +
-    '<p>09 октября (пт)<br><b>13:45-15:15</b><br>Зал «Пушкин»</p>' +
-    '<p>Кодовое слово появится на одном из финальных слайдов, следите внимательно!</p>' +
+/* ===================================================================
+   ЭКРАНЫ ИГРЫ
+   =================================================================== */
+const SCREENS = {
+  welcome: () => logo() + '<main>' +
+    '<h1>Уважаемый коллега!</h1>' +
+    '<p>Команда <b>Nutricia</b> рада приветствовать Вас на ' + CONFIG.eventLong + '.</p>' +
+    '<p>Пройдите <b>НейроКвест</b> и узнайте, почему нутритивная терапия — неотъемлемый компонент восстановления после инсульта.</p>' +
+    '<p style="margin-bottom:6px"><b>Как играть:</b></p>' +
+    '<ol><li>14 и 15 декабря <b>выполняйте задания</b></li>' +
+      '<li>за любое выполненное задание — <b>полезные материалы</b> Nutricia</li>' +
+      '<li>выполните <b>все задания</b> и получите подарок на стенде Nutricia</li></ol>' +
+    tile('gray', 'book', 'ЗА ЛЮБОЕ ЗАДАНИЕ', esc(CONFIG.guide.title), esc(CONFIG.guide.sub)) +
+    tile('gold shine', 'gift', '★ ЗА ВСЕ ЗАДАНИЯ', esc(G.name), 'Количество подарков ограничено') +
     '<div class="spacer"></div>' +
-    '<div class="row">' + home + '<button class="btn" onclick="go(\'sympCode\')">Далее</button></div></main>';
-},
+    '<button class="btn primary" onclick="start()">' + (S.started ? 'К заданиям' : 'Начать игру!') + '</button></main>',
 
-sympCode: () => {
-  const st = sympState();
-  return logo() + progress() + '<main><h2>Посетите симпозиум Nutricia</h2>' +
-    (st === 'soon'
-      ? '<p class="small">Кодовое слово можно будет ввести с 13:45.</p>'
-      : '') +
-    '<input class="input" id="code" placeholder="Введите Кодовое слово...." autocomplete="off" autocapitalize="off"' +
-      (st === 'soon' ? ' disabled' : '') + '>' +
-    '<div class="small">' + HINT + '</div>' +
-    '<div class="msg ' + S.msgType + '">' + S.msg + '</div>' +
-    (st === 'live' ? '<button class="btn primary" onclick="checkCode(\'symposium\')">Получить баллы</button>' : '') +
-    '<div class="spacer"></div>' + home + '</main>';
-},
+  hub: () => {
+    const sup = CONFIG.tasks.filter(t => t.super), rest = CONFIG.tasks.filter(t => !t.super);
+    return logo() + progress() + '<main>' +
+      '<div class="grid">' + sup.map(card).join('') + rest.map(card).join('') + '</div>' +
+      rewardArea() +
+      '<div class="pid">ID участника: ' + S.pid + '</div></main>';
+  },
 
-/* --- отзыв --- */
-review: () => logo() + progress() + '<main>' +
-  '<span class="badge">' + CONFIG.points.review + '<br>баллов</span>' +
-  '<h2>Поделитесь мнением</h2>' +
-  (S.done.review
-    ? '<p class="msg ok">✓ Спасибо, отзыв сохранён. Вам зачислено ' + CONFIG.points.review + ' призовых баллов.</p>'
-    : '<p>Мы ждем вас на стенде Nutricia!<br>Попробуйте продукты лечебного питания Nutricia и оставьте свой отзыв — нам важно ваше мнение!</p>') +
-  '<div class="spacer"></div>' +
-  (S.done.review ? home
-    : '<div class="row">' + home + '<button class="btn" onclick="go(\'reviewForm\')">Далее</button></div>') +
-  '</main>',
+  /* --- задание с кодовым словом --- */
+  code: t => {
+    const st = winState(t);
+    if (S.done[t.id]) return doneScreen('Супер!', '<p>Задание «' + t.title + '» выполнено. Спасибо!</p>');
+    if (st === 'closed') return logo() + progress() + '<main><h2>' + t.title + '</h2>' +
+      tile('gray', 'clock', '', 'Время задания вышло', esc(t.closedText)) + '<div class="spacer"></div>' + home + '</main>';
+    const body = t.talks
+      ? '<div class="symp"><span class="chip gold">★ ДОКЛАДЫ NUTRICIA</span>' +
+          '<h2 style="margin-top:10px">' + t.section + '</h2><div class="small" style="margin-bottom:6px">' + t.subsection + '</div>' +
+          '<div class="meta">' + t.dateChips.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' +
+          t.talks.map((x, i) => '<div class="talk"><span class="num">' + (i + 1) + '</span><span><span class="tm">' + x.time + '</span>' + x.title +
+            '<span class="spk">' + x.speaker + '</span></span></div>').join('') + '</div>'
+      : t.intro;
+    const soon = st === 'soon';
+    return logo() + progress() + '<main><h2>' + t.title + '</h2>' +
+      body + (t.codeHint ? '<p><b>' + t.codeHint + '</b></p>' : '') +
+      '<div class="spacer"></div>' +
+      (soon ? '<p class="small">Кодовое слово можно будет ввести ' + mskDate(nextStart(t)) + ' с ' + mskTime(nextStart(t)) + '.</p>' : '') +
+      '<input class="input" id="code" placeholder="Введите кодовое слово" autocomplete="off" autocapitalize="off"' + (soon ? ' disabled' : '') + '>' +
+      '<div class="small">Будьте внимательны при вводе: опечатка будет засчитана как ошибка.</div>' + msgBox() +
+      '<div class="row">' + home + (soon ? '' : '<button class="btn primary" onclick="checkCode(\'' + t.id + '\')">Готово</button>') + '</div></main>';
+  },
 
-reviewForm: () => logo() + progress() + '<main><h2>Поделитесь мнением</h2>' +
-  '<textarea class="input" id="rev" placeholder="Какой продукт вы попробовали?&#10;Расскажите о ваших впечатлениях!">' + (S.review || '') + '</textarea>' +
-  '<div class="msg ' + S.msgType + '">' + S.msg + '</div>' +
-  '<div class="spacer"></div>' +
-  '<div class="row">' + home + '<button class="btn primary" onclick="sendReview()">Далее</button></div></main>',
+  /* --- квиз --- */
+  quiz: t => {
+    const Q = CONFIG.quiz;
+    if (S.done.quiz) return doneScreen('Квиз «90 дней»', '<p class="msg ok">✓ Квиз пройден. Вы блестяще справились!</p>' +
+      '<div class="expl"><ul style="margin:0;padding-left:18px">' + Q.questions.map(q => '<li>' + q.after + '</li>').join('') + '</ul>' +
+      '<div class="small" style="margin-top:8px">' + Q.source + '</div></div>');
+    return logo() + progress() + '<main><h2>Квиз «90 дней»</h2>' +
+      '<p>' + Q.intro + '</p><div class="spacer"></div>' +
+      '<div class="row">' + home + '<button class="btn primary" onclick="S.q={idx:0,sel:{},ok:{}};save();go(\'qq\')">Начать</button></div></main>';
+  },
+  qq: () => {
+    const Q = CONFIG.quiz.questions, i = S.q.idx || 0, q = Q[i], ok = S.q.ok && S.q.ok[i], sel = S.q.sel[i];
+    const letters = ['А', 'Б', 'В', 'Г', 'Д'];
+    const optCls = j => 'opt' + (ok && j === q.correct ? ' right' : '') + (!ok && sel === j ? (S.q.wrong === i ? ' wrong' : ' sel') : '');
+    return logo() + '<main>' +
+      '<div class="steps">' + Q.map((_, k) => '<i class="' + (k <= i ? 'on' : '') + '"></i>').join('') + '</div>' +
+      '<h2>Вопрос ' + (i + 1) + ' из ' + Q.length + '</h2><p>' + q.q + '</p>' +
+      q.options.map((o, j) => '<button class="' + optCls(j) + '"' + (ok ? ' disabled' : '') + ' onclick="pickQ(' + i + ',' + j + ')"><b class="let">' + letters[j] + '</b>' + o + '</button>').join('') +
+      (ok ? '<div class="expl after"><b>Верно!</b> ' + q.after + '</div>' : '') +
+      msgBox() + '<div class="spacer"></div>' +
+      '<div class="row">' + (i > 0 ? '<button class="btn" onclick="S.q.idx--;S.q.wrong=null;save();go(\'qq\')">Назад</button>' : home) +
+      (ok ? '<button class="btn primary" onclick="nextQ()">' + (i === Q.length - 1 ? 'Завершить' : 'Далее') + '</button>'
+          : '<button class="btn primary" onclick="answerQ()">Ответить</button>') + '</div></main>';
+  },
 
-reviewOk: () => logo() + progress() + '<main><h2>Супер!</h2>' +
-  '<p>Спасибо, что поделились мнением о продуктах Nutricia!</p>' +
-  '<p>Вам зачислено <b>' + CONFIG.points.review + ' призовых баллов.</b></p>' +
-  '<div class="spacer"></div>' + home + '</main>'
+  /* --- отзыв после дегустации --- */
+  review: t => {
+    const R = CONFIG.review, v = S.rv;
+    if (S.done.review) return doneScreen('Спасибо за отзыв!', '<p>Нам очень важно Ваше мнение о продуктах Nutricia.</p>');
+    return logo() + progress() + '<main><h2>Дегустация</h2>' +
+      '<p>Попробуйте продукты Nutricia на нашем стенде и поделитесь впечатлениями.</p>' +
+      '<label class="lbl">Что вы попробовали?</label><div class="chips">' +
+        R.products.map((p, i) => '<button class="' + (v.prod.indexOf(i) >= 0 ? 'on' : '') + '" onclick="rvProd(' + i + ')">' + esc(p) + '</button>').join('') + '</div>' +
+      '<label class="lbl">Как вам вкус?</label><div class="stars">' +
+        [1, 2, 3, 4, 5].map(n => '<button class="' + (v.rating >= n ? 'on' : '') + '" onclick="rvSet(\'rating\',' + n + ')" aria-label="' + n + '">★</button>').join('') + '</div>' +
+      '<label class="lbl">Порекомендуете пациентам?</label><div class="seg">' +
+        R.recommend.map(r => '<button class="' + (v.rec === r ? 'on' : '') + '" onclick="rvSet(\'rec\',\'' + r + '\')">' + esc(r) + '</button>').join('') + '</div>' +
+      '<label class="lbl">Ваши впечатления</label>' +
+      '<textarea class="input" id="rvText" placeholder="Что понравилось? Кому из пациентов подойдёт?" oninput="S.rv.text=this.value;save()">' + esc(v.text) + '</textarea>' +
+      msgBox() + '<div class="spacer"></div>' +
+      '<div class="row">' + home + '<button class="btn primary" onclick="sendReview()">Отправить</button></div></main>';
+  }
 };
-
-/* вопросы квиза — экраны q0, q1, q2 */
-CONFIG.quiz.forEach((q, i) => {
-  screens['q' + i] = () => logo() + progress() + '<main>' +
-    '<h2>Вопрос №' + q.n + '</h2><p>' + q.q + '</p>' +
-    q.options.map((o, j) =>
-      '<button class="opt ' + (S.quizSel[i] === j ? 'sel' : '') + '" onclick="pick(' + i + ',' + j + ')">' + o + '</button>').join('') +
-    '<div class="msg ' + S.msgType + '">' + S.msg + '</div>' +
-    '<div class="spacer"></div><div class="small">' + QUIZ_HINT + '</div>' +
-    '<div class="row">' + home +
-    '<button class="btn" onclick="nextQ(' + i + ')">Далее</button></div></main>';
-});
 
 /* ---------- действия ---------- */
-function render(){
-  if (!screens[S.screen]) S.screen = 'welcome';
-  document.getElementById('app').innerHTML = screens[S.screen]();
-  window.scrollTo(0,0);
+function render(scroll){
+  const app = $('app');
+  app.className = 'app';
+  let html;
+  if (screen.indexOf('t:') === 0) { const t = T[screen.slice(2)]; html = SCREENS[t.type](t); }
+  else html = (SCREENS[screen] || SCREENS.welcome)();
+  app.innerHTML = html;
+  if (scroll) window.scrollTo(0, 0);
 }
 function go(s){
-  if (s !== 'welcome' && s !== 'anketa' && s !== 'hub' && !S.done.anketa) s = 'hub';
-  S.screen = s; S.msg = ''; S.msgType = ''; save();
-  if (['quiz','symposium','review','hub'].indexOf(s) >= 0) track(s === 'hub' ? 'hub' : 'open_' + s);
-  render();
+  screen = s; msg = ''; msgType = '';
+  if (s.indexOf('t:') === 0) track('Открыл задание', { task: s.slice(2) });
+  render(true);
 }
-function start(){ S.started2 = true; save(); track('start'); go('hub'); }
-function say(t, type){ S.msg = t; S.msgType = type; }
-function toast(t){
-  const el = document.getElementById('toast');
-  el.textContent = t; el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 3400);
-  confetti();
+function say(t, type){ msg = t; msgType = type; }
+function start(){ if (!S.started) { S.started = true; save(); track('Начал игру'); } go('hub'); }
+
+function toast(t, cls, withConfetti){
+  const el = $('toast'); el.textContent = t; el.className = 'toast show ' + (cls || '');
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => el.classList.remove('show'), 3400);
+  if (withConfetti !== false) confetti(cls === 'gold' ? 90 : 46);
 }
-function confetti(){
-  const colors = ['#E2B443','#6D2E8C','#B455B0','#2E8B57','#F7D77A','#9B40A6'];
-  for (let i = 0; i < 46; i++) {
-    const c = document.createElement('div');
-    c.className = 'conf';
+function confetti(n){
+  // снежинки, ёлочные шары и звёздочки
+  const gold = n > 60;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div'), kind = i % 5;
+    const color = kind < 2 ? (i % 2 ? '#B9A2D3' : '#9B7FB0') : XMAS[i % XMAS.length];
+    const size = kind < 2 ? 16 + Math.random() * 16 : kind < 4 ? 18 + Math.random() * 12 : 12 + Math.random() * 10;
+    c.className = 'flake';
+    c.innerHTML = kind < 2 ? SNOWFLAKE(color) : kind < 4 ? BALL(gold && kind === 3 ? '#E2B443' : color) : STAR(gold ? '#E2B443' : '#F2C95C');
     c.style.left = Math.random() * 100 + 'vw';
-    c.style.background = colors[i % colors.length];
-    c.style.animationDuration = (2.2 + Math.random() * 1.4) + 's';
-    c.style.animationDelay = (Math.random() * .5) + 's';
-    if (i % 3 === 0) c.style.borderRadius = '50%';
-    document.body.appendChild(c);
-    setTimeout(() => c.remove(), 4200);
+    c.style.width = size + 'px'; c.style.height = (kind >= 2 && kind < 4 ? size * 1.25 : size) + 'px';
+    c.style.animationDuration = (2.6 + Math.random() * 1.6) + 's';
+    c.style.animationDelay = (Math.random() * .6) + 's';
+    c.firstChild.style.animationDuration = (1 + Math.random() * 1.2) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 5000);
   }
-}
-function lockHint(){
-  const el = document.getElementById('toast');
-  el.textContent = 'Сначала заполните анкету';
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2200);
-}
-function openGuide(){
-  track('open_guide');
-  window.open(CONFIG.guideUrl, '_blank', 'noopener');
-}
-function openForm(){
-  track('open_form');
-  const u = CONFIG.formUrl + (CONFIG.formUrl.indexOf('?') >= 0 ? '&' : '?') + CONFIG.formPidParam + '=' + S.pid;
-  window.open(u, '_blank', 'noopener');
-}
-function checkCode(key){
-  const vs = variants(document.getElementById('code').value);
-  if (!vs[0]) { say('Введите кодовое слово', 'err'); return render(); }
-  if (key === 'symposium' && sympState() !== 'live') return render();
-  const ok = CONFIG.codes[key].map(norm).some(c => vs.indexOf(c) >= 0);
-  if (ok) {
-    S.done[key] = true; save();
-    track('done_' + key);
-    checkPrize();
-    toast('+' + CONFIG.points[key] + ' баллов');
-    return go(key === 'anketa' ? 'hub' : 'symposium');
-  }
-  track('wrong_' + key);
-  say('Слово не подошло. Проверьте написание и попробуйте ещё раз.', 'err');
-  render();
-}
-function pick(i, j){ S.quizSel[i] = j; save(); say('', ''); render(); }
-function nextQ(i){
-  if (S.quizSel[i] === undefined) { say('Выберите вариант ответа', 'err'); return render(); }
-  track('quiz_q' + (i+1));
-  if (i < CONFIG.quiz.length - 1) return go('q' + (i+1));
-  const ok = CONFIG.quiz.every((q, k) => S.quizSel[k] === q.correct);
-  if (ok) {
-    S.done.quiz = true; save(); track('done_quiz'); checkPrize();
-    toast('+' + CONFIG.points.quiz + ' баллов');
-    return go('quizOk');
-  }
-  track('quiz_fail'); S.quizSel = {}; save(); go('quizFail');
-}
-function sendReview(){
-  const t = document.getElementById('rev').value.trim();
-  S.review = t; save();
-  if (t.length < 3) { say('Напишите, пожалуйста, несколько слов', 'err'); return render(); }
-  S.done.review = true; save();
-  track('done_review', { review: t });
-  checkPrize();
-  toast('+' + CONFIG.points.review + ' баллов');
-  go('reviewOk');
-}
-function checkPrize(){
-  const sc = score();
-  CONFIG.prizes.forEach(p => {
-    if (sc >= p.score && S.prizes.indexOf(p.score) < 0) {
-      S.prizes.push(p.score); save(); track('prize_' + p.score);
-      if (p.score === CONFIG.prizes[CONFIG.prizes.length-1].score) track('finish');
-    }
-  });
 }
 
+/* засчитать задание */
+function credit(id){
+  const first = doneCount() === 0;
+  S.done[id] = true; save();
+  track('Выполнил задание', { task: id });
+  if (allDone()) { toast('Все задания выполнены!'); claimGift(); }
+  else toast(first ? 'Готово! Полезные материалы ваши' : 'Задание выполнено!');
+}
+
+/* подарок первым N: место бронирует Google Таблица */
+function claimGift(retry){
+  const c = S.claim || {};
+  if (c.state === 'won' || c.state === 'out') return;
+  if (c.state === 'pending' && !retry) return;
+  S.claim = { state: 'pending' }; save(); if (screen === 'hub') render();
+  const finish = d => {
+    S.claim = d.ok ? { state: 'won', n: d.n } : { state: 'out' }; save();
+    track(d.ok ? 'Получил место на подарок' : 'Подарки закончились', { detail: d.ok ? '№' + d.n : '' });
+    if (d.ok) setTimeout(() => toast('Подарок ваш!', 'gold'), 600);
+    if (screen === 'hub') render();
+  };
+  if (!STATS_URL) return finish({ ok: true, n: 1 });   // тестовый режим без таблицы
+  fetch(STATS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'claim', pid: S.pid, event_name: CONFIG.eventName }) })
+    .then(r => r.json()).then(finish)
+    .catch(() => { S.claim = { state: 'error' }; save(); if (screen === 'hub') render(); });
+}
+function issue(){
+  if (!confirm('Отметить подарок как выданный? Нажимает сотрудник стенда Nutricia.')) return;
+  S.claim.issued = true; save();
+  track('Подарок выдан', { detail: '№' + S.claim.n });
+  render();
+}
+
+/* кодовые слова */
+function checkCode(id){
+  const t = T[id], v = $('code').value;
+  if (!v.trim()) { say('Введите кодовое слово', 'err'); return render(); }
+  if (winState(t) !== 'live') return render();
+  if (matches(v, t.codes)) { credit(id); return go('t:' + id); }
+  track('Неверное слово', { task: id, detail: v });
+  say('Слово не подошло. Проверьте написание и попробуйте ещё раз.', 'err'); render();
+}
+/* QR со словом: …/?c=Центрис — задание засчитывается само */
+function applyQr(id){
+  const t = T[id];
+  if (S.done[id]) { toast('Задание «' + t.title + '» уже выполнено', 'info', false); return go('hub'); }
+  const st = winState(t);
+  if (st === 'live') { credit(id); return go('t:' + id); }
+  toast(st === 'soon' ? 'Задание откроется ' + mskDate(nextStart(t)) + ' в ' + mskTime(nextStart(t)) : 'Время задания вышло', 'info', false);
+  go('t:' + id);
+}
+
+/* квиз: ответ на каждый вопрос сразу; при ошибке — попробовать ещё раз */
+function pickQ(i, j){ S.q.sel[i] = j; S.q.wrong = null; save(); msg = ''; render(); }
+function answerQ(){
+  const Q = CONFIG.quiz.questions, i = S.q.idx || 0;
+  S.q.ok = S.q.ok || {};
+  if (S.q.sel[i] === undefined) { say('Выберите вариант ответа', 'err'); return render(); }
+  if (S.q.sel[i] === Q[i].correct) { S.q.ok[i] = true; S.q.wrong = null; save(); msg = ''; return render(); }
+  S.q.wrong = i; save();
+  track('Квиз: ошибка', { detail: 'вопрос ' + (i + 1) + ', ответ ' + 'АБВГД'[S.q.sel[i]] });
+  say('Не совсем. Попробуйте ещё раз — подсказка на стенде Nutricia.', 'err'); render();
+}
+function nextQ(){
+  const Q = CONFIG.quiz.questions, i = S.q.idx || 0;
+  if (i < Q.length - 1) { S.q.idx = i + 1; S.q.wrong = null; save(); return go('qq'); }
+  credit('quiz'); go('t:quiz');
+}
+
+/* отзыв */
+function rvProd(i){ const l = S.rv.prod, k = l.indexOf(i); if (k >= 0) l.splice(k, 1); else l.push(i); save(); msg = ''; render(); }
+function rvSet(k, v){ S.rv[k] = v; save(); msg = ''; render(); }
+function sendReview(){
+  const v = S.rv, R = CONFIG.review;
+  if (!v.prod.length) { say('Отметьте, что вы попробовали', 'err'); return render(); }
+  if (!v.rating) { say('Поставьте оценку вкусу', 'err'); return render(); }
+  if ((v.text || '').trim().length < 5) { say('Напишите, пожалуйста, несколько слов о впечатлениях', 'err'); return render(); }
+  track('Отзыв', { products: v.prod.slice().sort((a, b) => a - b).map(i => R.products[i]).join(', '), rating: v.rating, recommend: v.rec,
+    text: v.text.trim() });
+  credit('review');
+  go('t:review');
+}
+
+/* ===================================================================
+   ЭКРАН ТЕЛЕВИЗОРА НА СТЕНДЕ   (?mode=tv)
+   =================================================================== */
+function tvNow(){
+  const n = nowMs(), ev = CONFIG.schedule.map(e => Object.assign({}, e, { s: ms(e.start), e: ms(e.end) }));
+  const live = ev.find(e => n >= e.s && n <= e.e);
+  if (live) return '<div class="now"><div class="lbl live">СЕЙЧАС</div><div class="ttl">' + live.title + '</div><div class="plc">' + live.place + ' · до ' + mskTime(live.e) + '</div></div>';
+  const next = ev.filter(e => e.s > n).sort((a, b) => a.s - b.s)[0];
+  if (!next) return '<div class="now"><div class="lbl">СПАСИБО!</div><div class="ttl">Задания на стенде Nutricia ждут вас до конца конгресса</div></div>';
+  const d = next.s - n, today = mskDay(next.s) === mskDay(n);
+  const when = today ? (d < 3600e3 ? 'ЧЕРЕЗ ' + Math.max(1, Math.round(d / 60000)) + ' МИН' : 'СЕГОДНЯ В ' + mskTime(next.s))
+                     : mskDate(next.s).toUpperCase() + ' В ' + mskTime(next.s);
+  return '<div class="now"><div class="lbl">' + when + '</div><div class="ttl">' + next.title + '</div><div class="plc">' + next.place + '</div></div>';
+}
+function tv(){
+  let snow = '<div class="snow">';
+  for (let k = 0; k < 46; k++) {
+    const sz = 10 + Math.random() * 22;
+    snow += '<i style="left:' + (Math.random() * 100) + 'vw;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (.25 + Math.random() * .45).toFixed(2) +
+      ';animation-duration:' + (12 + Math.random() * 14).toFixed(1) + 's;animation-delay:-' + (Math.random() * 26).toFixed(1) + 's">' +
+      SNOWFLAKE(k % 3 ? '#B9A2D3' : '#E2B443').replace('<svg ', '<svg style="animation-duration:' + (2 + Math.random() * 2).toFixed(1) + 's" ') + '</i>';
+  }
+  snow += '</div>';
+  return '<div class="tv">' + snow + garland(true) + '<div>' + logo() +
+    '<h1>Пройдите НейроКвест —<br><span>получите подарок от Nutricia!</span></h1>' +
+    '<p class="lead">Узнайте, почему нутритивная терапия — неотъемлемый компонент восстановления после инсульта</p>' +
+    '<div class="tsteps"><div class="tstep"><i>1</i>Отсканируйте QR-код камерой телефона</div>' +
+      '<div class="tstep"><i>2</i>За любое задание — полезные материалы Nutricia</div>' +
+      '<div class="tstep"><i>3</i>Выполните все задания и получите подарок на стенде</div></div>' +
+    '<div id="tvNow">' + tvNow() + '</div>' +
+    '<div class="gold-line">' + I.ticket + '<span>Главное задание — доклады Nutricia<br>15 декабря · 10:45 · зал «Чехов»</span></div>' +
+    '</div><div class="right"><div class="qrbox" id="qr"></div><div class="scan">Наведите камеру телефона</div>' +
+    '<div class="url">' + esc(BASE_URL.replace(/^https?:\/\//, '')) + '</div></div></div>';
+}
+function drawQr(el, url, size){
+  // QR рисуется прямо в браузере, без интернета
+  try {
+    const q = QRLite(url), n = q.getModuleCount(), b = 2; let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + b) + ' ' + (r + b) + 'h1v1h-1z';
+    el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 2 * b) + ' ' + (n + 2 * b) + '" width="' + Math.round(size) + '" height="' + Math.round(size) +
+      '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#55217A"/></svg>';
+  } catch(e) { el.innerHTML = '<div style="max-width:' + size + 'px;font-size:18px;word-break:break-all">' + esc(url) + '</div>'; }
+}
+
+/* ===================================================================
+   ССЫЛКИ И QR ДЛЯ ОРГАНИЗАТОРА   (?mode=links)
+   =================================================================== */
+const qrUrl = t => BASE_URL + '?c=' + encodeURIComponent(t.codes[0]);
+const QR_WHERE = { talks: 'на финальный слайд последнего доклада (Суворов А. Ю.)' };
+function links(){
+  const row = (title, url, note) => '<div class="panel"><h2>' + title + '</h2>' + (note ? '<p class="small" style="margin-bottom:8px">' + note + '</p>' : '') +
+    '<p class="small"><a class="link" href="' + esc(url) + '" target="_blank">' + esc(url) + '</a></p>' +
+    '<button class="btn ghost" onclick="showQr(\'' + esc(url) + '\',\'' + esc(title) + '\')">Показать QR</button></div>';
+  return logo() + '<main><h1>Ссылки и QR-коды</h1>' +
+    '<div class="mode' + (CONFIG.checkTime && STATS_URL ? ' on' : '') + '">' +
+      (CONFIG.checkTime ? 'Задания открываются только в своё время.' : 'Тестовый режим: все задания открыты всегда. Перед конгрессом поставьте <b>checkTime: true</b>.') +
+      (STATS_URL ? '<br>Google Таблица подключена: статистика, отзывы и счёт подарков (всего ' + G.limit + ').'
+                 : '<br>Google Таблица не подключена (STATS_URL пустой): подарок получает каждый, кто выполнил все задания.') + '</div>' +
+    row('Игра — для приглашения и стенда', BASE_URL, 'Этот QR печатается в приглашении.') +
+    row('Экран телевизора на стенде', BASE_URL + '?mode=tv', 'Откройте на телевизоре во весь экран: QR, шаги и ближайшее событие обновляются сами.') +
+    CONFIG.tasks.filter(t => t.type === 'code').map(t => row('QR задания «' + t.title + '»', qrUrl(t),
+      'Разместить ' + QR_WHERE[t.id] + '. Скан засчитывает задание сам. Кодовое слово для ручного ввода: <b>' + esc(t.codes[0]) + '</b>')).join('') +
+    '<div class="panel"><h2>Проверка</h2><p class="small">Начать игру заново на своём телефоне: <a class="link" href="' + BASE_URL + '?reset">' + BASE_URL + '?reset</a></p>' +
+      '<p class="small" style="margin:0">Проверить экран ТВ на другое время: <a class="link" href="' + BASE_URL + '?mode=tv&now=2026-12-14T12:20">…?mode=tv&now=2026-12-14T12:20</a></p></div></main>';
+}
+function showQr(url, title){
+  const box = document.createElement('div');
+  box.className = 'qr-over';
+  box.innerHTML = logo() + '<h1>' + title + '</h1><div class="qrbox" id="qrBig"></div><div class="small">' + esc(url) + '</div>' +
+    '<button class="btn" style="max-width:320px" onclick="this.parentNode.remove()">Закрыть</button>';
+  document.body.appendChild(box);
+  drawQr($('qrBig'), url, Math.min(innerWidth, innerHeight) * 0.55);
+}
+
+/* ===================================================================
+   СТАТИСТИКА И ОТЗЫВЫ → Google Таблица
+   =================================================================== */
+function queue(){ try { return JSON.parse(localStorage.getItem(QKEY)) || []; } catch(e){ return []; } }
+function track(event, extra){
+  if (MODE !== 'game') return;
+  const row = Object.assign({ ts: new Date().toISOString(), event_name: CONFIG.eventName, pid: S.pid, event, score: doneCount(),
+    device: /iPhone|iPad/.test(navigator.userAgent) ? 'iOS' : /Android/.test(navigator.userAgent) ? 'Android' : 'другое' }, extra || {});
+  const q = queue(); q.push(row);
+  try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch(e){}
+  flush();
+}
+function flush(){
+  if (!STATS_URL) return;
+  const q = queue(); if (!q.length) return;
+  try { localStorage.setItem(QKEY, '[]'); } catch(e){}
+  fetch(STATS_URL, { method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ rows: q }) })
+    .catch(() => { try { localStorage.setItem(QKEY, JSON.stringify(q.concat(queue()))); } catch(e){} });
+}
+window.addEventListener('online', flush);
+
 /* ---------- старт ---------- */
-load();
-track('open');
-render();
+if (MODE === 'tv') {
+  document.title = 'НейроКвест — экран стенда';
+  $('app').outerHTML = '<div id="app"></div>';
+  $('app').innerHTML = tv();
+  drawQr($('qr'), BASE_URL, Math.min(innerWidth * 0.3, innerHeight * 0.6));
+  setInterval(() => { $('tvNow').innerHTML = tvNow(); }, 20000);
+} else if (MODE === 'links') {
+  load();
+  document.title = 'НейроКвест — ссылки и QR';
+  $('app').className = 'app wide-app'; $('app').innerHTML = links();
+} else {
+  load();
+  track('Открыл игру');
+  screen = S.started ? 'hub' : 'welcome';
+  const cleanUrl = () => { try { history.replaceState(null, '', location.pathname); } catch(e){} };
+  const c = P.get('c');
+  if (c) {
+    cleanUrl();
+    const t = CONFIG.tasks.find(x => x.codes && x.codes.some(k => norm(k) === norm(c)));
+    if (t) {
+      track('Скан QR задания', { task: t.id });
+      S.started = true; save(); screen = 'hub'; setTimeout(() => applyQr(t.id), 300);
+    }
+  }
+  // все задания выполнены, но место на подарок не подтвердилось (не было сети) — пробуем снова
+  if (allDone() && S.claim && (S.claim.state === 'pending' || S.claim.state === 'error')) claimGift(true);
+  render(true);
+  setInterval(() => { if (screen === 'hub') render(); }, 60000);
+}
 </script>
 </body>
 </html>
